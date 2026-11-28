@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Majd Armaly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE personal professional page, calm and precise, for recruiters
+   IDEA a PIV laser-sheet image of a wake: green tracer particles in the dark test section
+   PICTURE live particles shed into a von Kármán street behind an airfoil, full-width hero
+   COLOUR deep test-section ink ground in hero and footer, white pages, 532 nm laser green, one coral accent
+   TYPE Archivo 800 display + Source Sans 3 text
+   LAYOUT laptop: name and role across the top of the dark band, flow field beneath at full bleed, CV in ruled two-column bands; phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1216);--ink:light-dark(#0d1a20,#e6eef0);--mute:light-dark(#4d5d63,#9fb0b5);--rule:light-dark(#dce4e6,#22323a);--deep:#06141b;--laser:#3ee07a;--laserd:light-dark(#0f8a43,#3ee07a);--coral:light-dark(#d9482b,#ff7a5c);--tint:light-dark(#f1f6f4,#101b20)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#e6eef0;border-bottom:1px solid #16303a}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:Archivo,sans-serif;font-weight:800;margin-right:auto;font-size:18px}
+nav a{text-decoration:none;font-size:15px;padding:6px 0;color:#b9cacf}
+nav a:hover,nav a:focus-visible{color:var(--laser)}
+.hero{background:var(--deep);color:#eef5f6;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px);font-weight:800}
+.role{font-size:clamp(19px,2vw,23px);color:#c9d8dc;margin:16px 0 0;max-width:34ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #23414c}
+.facts div{padding:14px 12px 0 0}
+.facts strong{display:block;font-family:Archivo,sans-serif;font-size:clamp(26px,3vw,34px);color:var(--laser);line-height:1.1;white-space:nowrap}
+.facts span{font-size:14px;color:#a9bcc1}
+.fig{position:relative;height:clamp(240px,34vw,400px);margin-top:36px;margin-left:calc(-1*max(5vw,16px));margin-right:calc(-1*max(5vw,16px))}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{position:absolute;right:max(5vw,16px);bottom:14px;font-size:13px;color:#8fa6ad;background:rgba(6,20,27,.7);padding:2px 8px;border-radius:3px}
+.sec{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px 56px;border-top:1px solid var(--rule);padding-top:28px}
+.sec+.sec{margin-top:clamp(36px,5vw,64px)}
+.sec h2{font-size:clamp(28px,3vw,36px)}
+.sec .lead{color:var(--mute);font-size:16px;margin:10px 0 0}
+.about p{margin:0 0 14px;max-width:68ch}
+.about p:first-child{font-size:20px;line-height:1.5}
+.job{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:4px 28px;padding:0 0 26px;margin-bottom:26px;border-bottom:1px solid var(--rule)}
+.job:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.when{font-weight:600;color:var(--laserd);white-space:nowrap;font-size:16px}
+.job h3{font-size:22px}
+.org{color:var(--mute);margin:4px 0 10px}
+.job ul{margin:0;padding-left:20px}
+.job li{margin:4px 0}
+.tag{display:inline-block;font-size:14px;border:1px solid var(--rule);border-radius:999px;padding:2px 11px;margin:6px 6px 0 0;background:var(--tint)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:18px}
+.skill{background:var(--tint);border:1px solid var(--rule);border-radius:6px;padding:18px 20px}
+.skill h3{font-size:19px;margin-bottom:10px}
+.skill ul{margin:0;padding-left:18px}
+.skill li{margin:3px 0}
+.meter{height:6px;background:var(--rule);border-radius:3px;margin:14px 0 4px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--laserd)}
+.lvl{font-size:13px;color:var(--mute)}
+.pubs{list-style:none;margin:0;padding:0}
+.pubs li{padding:0 0 18px 22px;margin-bottom:18px;border-bottom:1px solid var(--rule);position:relative}
+.pubs li:last-child{border-bottom:0}
+.pubs li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--coral)}
+.pubs b{display:block;font-size:18px}
+.pubs span{color:var(--mute);font-size:15px}
+.contact{background:var(--deep);color:#eef5f6}
+.contact .sec{border-top-color:#23414c}
+.contact .lead{color:#a9bcc1}
+.avail{font-size:clamp(22px,2.4vw,28px);font-family:Archivo,sans-serif;font-weight:700;line-height:1.25;margin:0 0 18px;max-width:30ch}
+.avail em{font-style:normal;color:var(--laser)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:14px}
+.card{border:1px solid #23414c;border-radius:6px;padding:14px 16px}
+.card small{display:block;color:#8fa6ad;font-size:14px}
+.card div{font-size:18px;font-weight:600}
+footer{background:var(--deep);color:#7f969d;font-size:14px;padding:18px max(5vw,16px) 28px;border-top:1px solid #16303a}
+@media(max-width:900px){.hero .top{grid-template-columns:minmax(0,1fr)}.sec{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}nav b{width:100%}.facts strong{font-size:24px}.cap{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap">
+  <b>Majd Armaly</b>
+  <a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Majd Armaly</h1>
+        <p class="role">R&amp;D test engineer in heat transfer and experimental fluid mechanics. PhD in fluid mechanics.</p>
+      </div>
+      <div class="facts">
+        <div><strong>6 yrs</strong><span>experimental work on test rigs</span></div>
+        <div><strong>PhD</strong><span>fluid mechanics, 2024</span></div>
+        <div><strong>Caen</strong><span>France · open to relocation</span></div>
+      </div>
+    </div>
+    <div class="fig" aria-hidden="true">
+      <canvas id="flow"></canvas>
+      <span class="cap">Tracer particles in a wake, as seen in a PIV laser sheet</span>
+    </div>
+  </div>
+</header>
+
+<main class="band"><div class="wrap">
+
+  <section class="sec" id="about">
+    <div><h2>About</h2><p class="lead">Experimentalist first, building numerical skills.</p></div>
+    <div class="about">
+      <p>I design, run and analyse experiments on flows and heat transfer, from the test bench and the instrumentation to the final data processing.</p>
+      <p>After a PhD at CORIA on wake flows measured by particle image velocimetry, I joined INSA Rouen Normandie and the CEA as an R&amp;D test engineer in heat transfer, working on a multi-partner nuclear-sector project with Orano, EDF, the CEA and Andra.</p>
+      <p>I am now looking for a permanent test engineering role in industry, in France or abroad, where large test facilities meet real engineering problems: aerospace, energy, defence and naval hydrodynamics.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div><h2>Experience</h2><p class="lead">Test benches, measurement campaigns and collaborative projects.</p></div>
+    <div>
+      <article class="job">
+        <div class="when">Feb 2024 – now</div>
+        <div>
+          <h3>R&amp;D test engineer, heat transfer</h3>
+          <p class="org">INSA Rouen Normandie / CEA</p>
+          <ul>
+            <li>Experimental and numerical test work for the BABYLONE project, run in collaboration with Orano, EDF, the CEA and Andra.</li>
+            <li>Design and operation of heat transfer test setups, instrumentation and measurement campaigns.</li>
+            <li>Reporting to industrial and institutional partners, including technical review meetings at Marcoule.</li>
+          </ul>
+          <span class="tag">Heat transfer</span><span class="tag">Test benches</span><span class="tag">Nuclear sector</span>
+        </div>
+      </article>
+      <article class="job">
+        <div class="when">until Feb 2024</div>
+        <div>
+          <h3>PhD researcher, fluid mechanics</h3>
+          <p class="org">CORIA laboratory · Université de Rouen Normandie</p>
+          <ul>
+            <li>Wind-tunnel PIV measurements of the wakes of a cylinder and of airfoils, in single and tandem configurations.</li>
+            <li>Developed a phase-detection method for phase-averaging the PIV fields of periodic wakes.</li>
+            <li>Built the full chain from experimental setup to post-processing of large velocity-field datasets.</li>
+          </ul>
+          <span class="tag">PIV</span><span class="tag">Wind tunnel</span><span class="tag">Wake flows</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="education">
+    <div><h2>Education</h2><p class="lead">From civil engineering to fluid mechanics.</p></div>
+    <div>
+      <article class="job">
+        <div class="when">Feb 2024</div>
+        <div><h3>PhD in fluid mechanics</h3><p class="org">CORIA · Université de Rouen Normandie</p></div>
+      </article>
+      <article class="job">
+        <div class="when">Master</div>
+        <div><h3>Master's degree</h3><p class="org">Université Grenoble Alpes</p></div>
+      </article>
+      <article class="job">
+        <div class="when">Engineer</div>
+        <div><h3>Engineering degree in civil engineering</h3><p class="org">Lebanon</p></div>
+      </article>
+      <article class="job">
+        <div class="when">Nov 2026</div>
+        <div><h3>OpenFOAM training</h3><p class="org">Certificate of completion</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <div><h2>Skills</h2><p class="lead">Strongest at the bench, growing in simulation.</p></div>
+    <div class="skills">
+      <div class="skill">
+        <h3>Experimental methods</h3>
+        <ul><li>Particle image velocimetry (PIV), phase averaging</li><li>Wind-tunnel testing</li><li>Heat transfer test rigs and instrumentation</li></ul>
+        <div class="meter"><i style="width:92%"></i></div><span class="lvl">Expert, 6 years</span>
+      </div>
+      <div class="skill">
+        <h3>Analysis and data</h3>
+        <ul><li>Processing of large velocity-field datasets</li><li>Unsteady wake analysis</li><li>Test reports for industrial partners</li></ul>
+        <div class="meter"><i style="width:80%"></i></div><span class="lvl">Advanced</span>
+      </div>
+      <div class="skill">
+        <h3>Numerical simulation</h3>
+        <ul><li>OpenFOAM (trained, Nov 2026)</li><li>Comparison of simulations with measurements</li></ul>
+        <div class="meter"><i style="width:35%"></i></div><span class="lvl">Building up</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="research">
+    <div><h2>Research</h2><p class="lead">Publications and communications.</p></div>
+    <ul class="pubs">
+      <li><b>PIV measurements in the wake of single and tandem airfoils</b><span>Journal article, in preparation · builds on the PhD results</span></li>
+      <li><b>A phase-detection method for PIV in periodic wakes</b><span>Conference paper · method proposed during the PhD</span></li>
+      <li><b>Precision-cut lung slices and radiation-induced pulmonary fibrosis</b><span>Poster, Journées de Recherche Respiratoire (J2R) 2026</span></li>
+    </ul>
+  </section>
+
+</div></main>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <div class="sec">
+    <div><h2>Contact</h2><p class="lead">Recruiters and collaborators welcome.</p></div>
+    <div>
+      <p class="avail">Open to permanent test engineering roles, <em>available from January 2027</em>.</p>
+      <div class="cards">
+        <div class="card"><small>Based in</small><div>Caen, France</div></div>
+        <div class="card"><small>Mobility</small><div>France and international</div></div>
+        <div class="card"><small>Nationality</small><div>French-Lebanese</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+<footer>© 2026 Majd Armaly</footer>
+
+<script>
+{
+const c=document.getElementById('flow');
+const x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,P=[],V=[],t=0,raf=0;
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const U=1.6;
+function setup(){
+  const d=Math.min(devicePixelRatio||1,2);
+  W=c.clientWidth;H=c.clientHeight;
+  c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  const n=Math.round(W*H/260);
+  P=[];for(let i=0;i<n;i++)P.push([rnd()*W,rnd()*H]);
+  V=[];
+  const a=H*.42,h=H*.16;
+  for(let k=0;k<14;k++){V.push({x:W*.2+k*a,y:H/2-h,g:-1});V.push({x:W*.2+k*a+a/2,y:H/2+h,g:1});}
+  x.fillStyle='#06141b';x.fillRect(0,0,W,H);
+}
+function vel(px,py){
+  let u=U,v=0;
+  const G=H*1.9,core=(H*.06)**2;
+  for(const o of V){
+    if(o.x<W*.18)continue;
+    const dx=px-o.x,dy=py-o.y,r2=dx*dx+dy*dy+core;
+    const grow=Math.min(1,(o.x-W*.18)/(H*.5));
+    u+=-o.g*G*grow*dy/(6.283*r2);
+    v+=o.g*G*grow*dx/(6.283*r2);
+  }
+  return [u,v];
+}
+function airfoil(){
+  const cx=W*.08,cy=H/2,L=Math.max(70,W*.1),T=L*.12;
+  x.beginPath();
+  for(let i=0;i<=40;i++){const s=i/40,yt=5*T/L*(.2969*Math.sqrt(s)-.126*s-.3516*s*s+.2843*s**3-.1015*s**4)*L;x.lineTo(cx-L*.25+s*L,cy-yt);}
+  for(let i=40;i>=0;i--){const s=i/40,yt=5*T/L*(.2969*Math.sqrt(s)-.126*s-.3516*s*s+.2843*s**3-.1015*s**4)*L;x.lineTo(cx-L*.25+s*L,cy+yt);}
+  x.closePath();
+  const g=x.createLinearGradient(0,cy-T,0,cy+T);g.addColorStop(0,'#5a7680');g.addColorStop(1,'#1d323a');
+  x.fillStyle=g;x.fill();x.strokeStyle='#8fb0b8';x.lineWidth=1;x.stroke();
+}
+function step(){
+  const a=H*.42;
+  for(const o of V){o.x+=U*.8;}
+  for(const o of V){if(o.x>W+a){o.x-=14*a;}}
+  x.fillStyle='rgba(6,20,27,0.16)';x.fillRect(0,0,W,H);
+  x.fillStyle='#3ee07a';
+  for(const p of P){
+    const [u,v]=vel(p[0],p[1]);
+    p[0]+=u;p[1]+=v;
+    if(p[0]>W||p[1]<0||p[1]>H||p[0]<0){p[0]=rnd()*W*.15;p[1]=rnd()*H;}
+    const sp=Math.hypot(u,v);
+    x.globalAlpha=Math.min(1,.35+sp*.18);
+    x.fillRect(p[0],p[1],1.6,1.6);
+  }
+  x.globalAlpha=1;
+  airfoil();
+  t++;
+}
+function loop(){step();raf=requestAnimationFrame(loop);}
+function start(){
+  cancelAnimationFrame(raf);setup();
+  if(still){for(let i=0;i<220;i++)step();}else{for(let i=0;i<120;i++)step();loop();}
+}
+let timer=0;
+const ro=new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(start,120);});
+ro.observe(c);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else if(!still)loop();});
+}
+</script>
+</body>
+</html>
